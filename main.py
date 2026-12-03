@@ -1,3 +1,4 @@
+from logging_config import setup_logging
 from student_manager import(
     add_student,
     search_student,
@@ -37,8 +38,9 @@ def main():
 
         if choice == "1":
             print("你选择了：添加学生")
-            add_student(students)
-            save_students(students)
+            result = add_student(students)
+            if result:
+                save_students(students)
 
         elif choice == "2":
             print("你选择了：查看所有学生")
@@ -50,13 +52,15 @@ def main():
 
         elif choice == "4":
             print("你选择了：修改学生信息")
-            update_student(students)
-            save_students(students)
+            result = update_student(students)
+            if result:
+                    save_students(students)
 
         elif choice == "5":
             print("你选择了：删除学生")
-            delete_student(students)
-            save_students(students)
+            result = delete_student(students)
+            if result:
+                 save_students(students)
 
         elif choice == "6":
             print("你选择了：成绩统计")
@@ -76,4 +80,5 @@ def main():
 
         
 if __name__ == "__main__":
+    setup_logging()
     main()

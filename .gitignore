@@ -1,6 +1,11 @@
 __pycache__/
 *.pyc
+.pytest_cache/
 .venv/
 venv/
+
 students.json
 students.tmp
+
+logs/
+*.log
